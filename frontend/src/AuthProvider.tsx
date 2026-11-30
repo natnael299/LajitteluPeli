@@ -1,4 +1,9 @@
-import React, { useState, type Dispatch, type SetStateAction } from "react";
+import React, {
+  useEffect,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 import { AuthContext } from "./utils/auth";
 import type { AuthUserInfo, User } from "./utils/types";
 import { api } from "./utils/api";
@@ -8,6 +13,13 @@ type AuthProviderProp = {
 };
 function AuthProvider({ children }: AuthProviderProp) {
   const [user, setUser] = useState<User | null>(null);
+
+  //fetchs a logged in users info on mount
+  useEffect(() => {
+    api.get("/").then((res) => {
+      setUser(res.data);
+    });
+  }, []);
 
   //login functionality
   const login = (

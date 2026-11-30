@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../utils/auth";
+import "../css/auth.css";
 
 function Reg() {
   const [userInfo, setUserInfo] = useState({
@@ -19,13 +20,13 @@ function Reg() {
       navigate("/admin", { replace: true });
     }
     if (user?.role == "user") {
-      navigate("/admin", { replace: true });
+      navigate("/gameType", { replace: true });
     }
   }, [user, setUser]);
 
   return (
     <div className="login-container">
-      <h1>LOGIN</h1>
+      <h1>REGISTER</h1>
 
       <div className="input-group">
         <label htmlFor="username">USERNAME</label>
@@ -64,7 +65,11 @@ function Reg() {
         />
       </div>
 
-      <button type="submit" onClick={() => reg(userInfo, setErr)}>
+      <button
+        className="authBtn"
+        type="submit"
+        onClick={() => reg(userInfo, setErr)}
+      >
         SIGN UP
       </button>
       {err && <p>{err}</p>}

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import type { AuthUserInfo } from "../utils/types";
 import { useAuth } from "../utils/auth";
+import "../css/auth.css";
 
 function Login() {
   const [userInfo, setUserInfo] = useState<AuthUserInfo>({
@@ -20,9 +21,10 @@ function Login() {
       navigate("/admin", { replace: true });
     }
     if (user?.role == "user") {
-      navigate("/admin", { replace: true });
+      navigate("/gameType", { replace: true });
     }
   }, [user, setUser]);
+
   return (
     <div className="login-container">
       <h1>LOGIN</h1>
@@ -51,7 +53,11 @@ function Login() {
         />
       </div>
 
-      <button type="submit" onClick={() => login(userInfo, setErr)}>
+      <button
+        className="authBtn"
+        type="submit"
+        onClick={() => login(userInfo, setErr)}
+      >
         SIGN IN
       </button>
       {err && <p>{err}</p>}

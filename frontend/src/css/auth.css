@@ -5,22 +5,6 @@
   --shadow: 8px 8px 0px var(--primary);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Courier New", monospace;
-}
-
-body {
-  background-color: var(--secondary);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  padding: 20px;
-}
-
 .login-container {
   width: 100%;
   max-width: 400px;
@@ -30,18 +14,7 @@ body {
   box-shadow: var(--shadow);
   position: relative;
   border-radius: 12px;
-}
-
-.login-container::before {
-  content: "";
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  right: -6px;
-  bottom: -6px;
-  border: 1px solid var(--primary);
-  z-index: -1;
-  border-radius: 12px;
+  margin: 5rem auto 0 auto;
 }
 
 h1 {
@@ -78,7 +51,7 @@ input:focus {
   box-shadow: 4px 4px 0px var(--primary);
 }
 
-button {
+authBtn {
   width: 100%;
   padding: 12px;
   background-color: var(--accent);
@@ -91,7 +64,7 @@ button {
   transition: all 0.3s;
 }
 
-button:hover {
+authBtn:hover {
   box-shadow: 4px 4px 0px var(--primary);
   transform: translate(-2px, -2px);
 }
