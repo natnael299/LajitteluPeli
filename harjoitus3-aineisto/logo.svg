@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64" role="img" aria-label="Kierrätysmestari">
+  <circle cx="32" cy="32" r="28" fill="#127A6F"/>
+  <path d="M32 12 l8 12 h-5 v8 h-6 v-8 h-5 z" fill="#FFD23F"/>
+  <path d="M50 40 l-14 2 l2.5 -4.3 l-6.9 -4 l3 -5.2 l6.9 4 l2.5 -4.3 z" fill="#FFFDF7"/>
+  <path d="M14 40 l6 -12.8 l2.5 4.3 l6.9 -4 l3 5.2 l-6.9 4 l2.5 4.3 z" fill="#FFFDF7"/>
+  <text x="70" y="40" font-family="'Baloo 2', Arial, sans-serif" font-size="28" font-weight="700" fill="#2D3047">Kierrätysmestari</text>
+</svg>

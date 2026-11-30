@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 860" width="375" height="860" font-family="Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="10" y="24" font-size="16" font-weight="bold" fill="#333">Etusivu (mobiili 375 px)</text>
+  <g transform="translate(0,40)">
+    <rect x="0.5" y="0.5" width="374" height="819" fill="#fafafa" stroke="#999"/>
+    <rect x="0" y="0" width="375" height="64" fill="none" stroke="#aaa" stroke-dasharray="6 4"/>
+    <rect x="16" y="12" width="180" height="40" fill="#e8e8e8" stroke="#888"/>
+    <line x1="16" y1="12" x2="196" y2="52" stroke="#bbb"/>
+    <line x1="196" y1="12" x2="16" y2="52" stroke="#bbb"/>
+    <text x="106" y="37" font-size="14" text-anchor="middle" fill="#333">Logo</text>
+    <text x="295" y="37" font-size="13" text-anchor="middle" fill="#333">Kirjaudu sisään</text>
+    <rect x="16" y="90" width="343" height="200" fill="#e8e8e8" stroke="#888"/>
+    <line x1="16" y1="90" x2="359" y2="290" stroke="#bbb"/>
+    <line x1="359" y1="90" x2="16" y2="290" stroke="#bbb"/>
+    <text x="187.5" y="326" font-size="13" text-anchor="middle" fill="#333">Lajittele esineet oikeisiin</text>
+    <text x="187.5" y="344" font-size="13" text-anchor="middle" fill="#333">astioihin ja kerää pisteitä!</text>
+    <rect x="60" y="370" width="255" height="52" rx="6" fill="#555" stroke="#555"/>
+    <text x="187.5" y="401" font-size="14" text-anchor="middle" fill="#fff">Pelaa nyt</text>
+    <rect x="16" y="450" width="343" height="240" fill="#f0f0f0" stroke="#888"/>
+    <text x="187.5" y="539" font-size="14" text-anchor="middle" fill="#333">Miten pelataan</text>
+    <text x="187.5" y="557" font-size="14" text-anchor="middle" fill="#333">1. Valitse aihealue</text>
+    <text x="187.5" y="575" font-size="14" text-anchor="middle" fill="#333">2. Valitse pelin pituus</text>
+    <text x="187.5" y="593" font-size="14" text-anchor="middle" fill="#333">3. Valitse jokaiselle esineelle astia</text>
+    <text x="187.5" y="611" font-size="14" text-anchor="middle" fill="#333">4. Tallenna tuloksesi</text>
+    <rect x="0" y="710" width="375" height="110" fill="#f0f0f0" stroke="#888"/>
+    <text x="187.5" y="761" font-size="14" text-anchor="middle" fill="#333">Etunimi Sukunimi |</text>
+    <text x="187.5" y="779" font-size="14" text-anchor="middle" fill="#333">Oppilaitos | Taitaja-harjoitus</text>
+  </g>
+</svg>

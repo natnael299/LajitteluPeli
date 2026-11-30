@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kierrätysmestari – graafinen ohje</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&amp;family=Nunito:wght@400;700&amp;display=swap">
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; color: #222; background: #fff; line-height: 1.5; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+    h1 { margin: 0 0 4px; }
+    h2 { margin-top: 40px; border-bottom: 2px solid #ddd; padding-bottom: 4px; }
+    .logo { padding: 24px; background: #FFFDF7; border: 1px solid #ddd; display: inline-block; }
+    .logo.tumma { background: #222; }
+    .varit { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+    .vari { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+    .nayte { height: 72px; border: 1px solid #ccc; border-radius: 4px; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+    code { font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Kierrätysmestari</h1>
+  <p><i>Oikea roska, oikea astia.</i></p>
+  <p>Kierrätysmestari on kuvitteellisen jäteyhtiön peli, jolla koululaiset ja aikuiset harjoittelevat jätteiden lajittelua. Ilme on iloinen ja selkeä, ja pelin pitää toimia puhelimella.</p>
+
+  <h2>Logo</h2>
+  <p>Logo on tiedostossa <code>logo.svg</code>. Logoa ei venytetä, väritetä uudelleen eikä
+  sen ympärille lisätä tehosteita. Logon ympärille jätetään tyhjää tilaa vähintään logon
+  korkeuden verran puolikkaana. Pienin sallittu leveys näytöllä on 120 px.</p>
+  <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64" role="img" aria-label="Kierrätysmestari">
+  <circle cx="32" cy="32" r="28" fill="#127A6F"/>
+  <path d="M32 12 l8 12 h-5 v8 h-6 v-8 h-5 z" fill="#FFD23F"/>
+  <path d="M50 40 l-14 2 l2.5 -4.3 l-6.9 -4 l3 -5.2 l6.9 4 l2.5 -4.3 z" fill="#FFFDF7"/>
+  <path d="M14 40 l6 -12.8 l2.5 4.3 l6.9 -4 l3 5.2 l-6.9 4 l2.5 4.3 z" fill="#FFFDF7"/>
+  <text x="70" y="40" font-family="'Baloo 2', Arial, sans-serif" font-size="28" font-weight="700" fill="#2D3047">Kierrätysmestari</text>
+</svg></div>
+
+  <h2>Värit</h2>
+  <div class="varit">
+      <div class="vari"><div class="nayte" style="background:#127A6F"></div><b>Kierto</b><code>#127A6F</code><span>Header, oikein-palaute, ensisijaiset painikkeet</span></div>
+      <div class="vari"><div class="nayte" style="background:#FFD23F"></div><b>Aurinko</b><code>#FFD23F</code><span>Pisteet, korostukset (teksti aina Yö-värillä)</span></div>
+      <div class="vari"><div class="nayte" style="background:#E84855"></div><b>Tomaatti</b><code>#E84855</code><span>Väärin-palaute (ikonin tai reunuksen värinä)</span></div>
+      <div class="vari"><div class="nayte" style="background:#2D3047"></div><b>Yö</b><code>#2D3047</code><span>Leipäteksti, footer</span></div>
+      <div class="vari"><div class="nayte" style="background:#FFFDF7"></div><b>Lumi</b><code>#FFFDF7</code><span>Sivun tausta</span></div>
+  </div>
+
+  <h2>Fontit</h2>
+  <p>Fontit ladataan Google Fontsista. Varafontti on aina määriteltävä.</p>
+  <table>
+    <tr><th>Rooli</th><th>Fontti</th><th>CSS</th></tr>
+      <tr><td>Otsikot, pisteet, painikkeet</td><td style="font-family:'Baloo 2',Arial, sans-serif;font-size:20px">Baloo 2</td><td><code>font-family: 'Baloo 2', Arial, sans-serif;</code></td></tr>
+      <tr><td>Leipäteksti</td><td style="font-family:'Nunito',Arial, sans-serif;font-size:20px">Nunito</td><td><code>font-family: 'Nunito', Arial, sans-serif;</code></td></tr>
+  </table>
+
+  <h2>Typografia</h2>
+  <table>
+    <tr><th>Elementti</th><th>Koko</th><th>Paino</th></tr>
+      <tr><td>h1</td><td>2.5rem</td><td>700</td></tr>
+      <tr><td>Pelattava esine</td><td>2rem</td><td>700</td></tr>
+      <tr><td>Vastausvaihtoehto (painike)</td><td>1.25rem</td><td>700</td></tr>
+      <tr><td>Leipäteksti</td><td>1.0625rem (17 px)</td><td>400</td></tr>
+  </table>
+
+  <h2>Komponentit</h2>
+  <ul>
+      <li>Vastausvaihtoehdot ovat isoja painikkeita (vähintään 48 px korkeita) 2 × 2 -ruudukossa, mobiilissa allekkain.</li>
+      <li>Oikea vastaus: painikkeen reunus ja ikoni Kierto-värillä ja lyhyt animaatio. Väärä: valittu Tomaatti-reunuksella, oikea korostetaan Kierto-värillä, ja selitys näytetään.</li>
+      <li>Edistymispalkki: "Esine 3 / 10" ja palkki, joka täyttyy Kierto-värillä.</li>
+      <li>High score -taulukko: sija, nimi, pisteet, pituus, aihealue, päivämäärä.</li>
+      <li>Hallintapaneeli on työpöytänäkymä: vasemmalla aihealueet, oikealla valitun alueen esineet taulukkona.</li>
+  </ul>
+
+  <h2>Kuvat</h2>
+  <p>Kuvia ei toimiteta. Jäteastioille voi tehdä omat yksinkertaiset kuvakkeet tai käyttää vapaasti käytettäviä ikoneita (lähde README-tiedostoon).</p>
+
+  <h2>Saavutettavuus</h2>
+  <ul>
+      <li>Oikein/väärin ei saa näkyä pelkästään värinä: lisää ikoni ja teksti ("Oikein!", "Väärin – oikea astia on …").</li>
+      <li>Animaatiot kunnioittavat käyttäjän asetusta prefers-reduced-motion.</li>
+      <li>Pelin voi pelata näppäimistöllä (Tab ja Enter riittävät).</li>
+  </ul>
+</main>
+</body>
+</html>

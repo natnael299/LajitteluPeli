@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 940" width="1280" height="940" font-family="Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="10" y="24" font-size="16" font-weight="bold" fill="#333">Hallintapaneeli (työpöytä 1280 px)</text>
+  <g transform="translate(0,40)">
+    <rect x="0.5" y="0.5" width="1279" height="899" fill="#fafafa" stroke="#999"/>
+    <rect x="0" y="0" width="1280" height="80" fill="none" stroke="#aaa" stroke-dasharray="6 4"/>
+    <rect x="32" y="16" width="240" height="48" fill="#e8e8e8" stroke="#888"/>
+    <line x1="32" y1="16" x2="272" y2="64" stroke="#bbb"/>
+    <line x1="272" y1="16" x2="32" y2="64" stroke="#bbb"/>
+    <text x="152" y="45" font-size="14" text-anchor="middle" fill="#333">Logo</text>
+    <text x="1070" y="45" font-size="13" text-anchor="middle" fill="#333">Esineet | Tulokset | Kirjaudu ulos</text>
+    <rect x="32" y="110" width="280" height="560" fill="#f0f0f0" stroke="#888"/>
+    <text x="172" y="332" font-size="14" text-anchor="middle" fill="#333">Aihealueet</text>
+    <text x="172" y="350" font-size="14" text-anchor="middle" fill="#333"></text>
+    <text x="172" y="368" font-size="14" text-anchor="middle" fill="#333">Keittiö (12)</text>
+    <text x="172" y="386" font-size="14" text-anchor="middle" fill="#333">Kylpyhuone (12)</text>
+    <text x="172" y="404" font-size="14" text-anchor="middle" fill="#333">Koulu ja toimisto (12)</text>
+    <text x="172" y="422" font-size="14" text-anchor="middle" fill="#333">Piha ja mökki (12)</text>
+    <text x="172" y="440" font-size="14" text-anchor="middle" fill="#333"></text>
+    <text x="172" y="458" font-size="14" text-anchor="middle" fill="#333">[+ Uusi aihealue]</text>
+    <text x="790" y="135" font-size="13" text-anchor="middle" fill="#333">Keittiö: esineet          [+ Uusi esine]</text>
+    <rect x="340" y="160" width="900" height="50" fill="#f0f0f0" stroke="#888"/>
+    <text x="790" y="190" font-size="14" text-anchor="middle" fill="#333">Esine | Oikea astia | Selitys | Muokkaa | Poista</text>
+    <rect x="340" y="220" width="900" height="40" fill="#f0f0f0" stroke="#888"/>
+    <text x="790" y="245" font-size="14" text-anchor="middle" fill="#333">Banaaninkuori | Biojäte | … | ✎ | 🗑</text>
+    <rect x="340" y="270" width="900" height="40" fill="#f0f0f0" stroke="#888"/>
+    <text x="790" y="295" font-size="14" text-anchor="middle" fill="#333">Maitotölkki | Kartonki | … | ✎ | 🗑</text>
+    <rect x="340" y="320" width="900" height="40" fill="#f0f0f0" stroke="#888"/>
+    <text x="790" y="345" font-size="14" text-anchor="middle" fill="#333">…</text>
+    <rect x="340" y="420" width="900" height="250" fill="#f0f0f0" stroke="#888"/>
+    <text x="790" y="541" font-size="14" text-anchor="middle" fill="#333">Lomake (lisäys / muokkaus):</text>
+    <text x="790" y="559" font-size="14" text-anchor="middle" fill="#333">Esineen nimi · Oikea astia (valinta) · Selitys · [Tallenna] [Peruuta]</text>
+    <rect x="0" y="780" width="1280" height="120" fill="#f0f0f0" stroke="#888"/>
+    <text x="640" y="845" font-size="14" text-anchor="middle" fill="#333">Footer</text>
+  </g>
+</svg>
