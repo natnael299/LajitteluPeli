@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../utils/auth";
 
 function Reg() {
   const [userInfo, setUserInfo] = useState({
@@ -7,6 +8,20 @@ function Reg() {
     email: "",
     password: "",
   });
+  const [err, setErr] = useState<string | null>(null);
+  const { reg, user, setUser } = useAuth();
+
+  //navigate to a page based on role
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!user) return;
+    if (user?.role == "admin") {
+      navigate("/admin", { replace: true });
+    }
+    if (user?.role == "user") {
+      navigate("/admin", { replace: true });
+    }
+  }, [user, setUser]);
 
   return (
     <div className="login-container">
@@ -49,8 +64,10 @@ function Reg() {
         />
       </div>
 
-      <button type="submit">SIGN UP</button>
-
+      <button type="submit" onClick={() => reg(userInfo, setErr)}>
+        SIGN UP
+      </button>
+      {err && <p>{err}</p>}
       <div className="footer">
         Alredy have an account? <Link to="/login">Sign in</Link>
       </div>
