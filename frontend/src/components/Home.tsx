@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import "./css/home.css";
-import { useAuth } from "./utils/auth";
+import { useAuth } from "../utils/auth";
 
 function Home() {
   const { user } = useAuth();

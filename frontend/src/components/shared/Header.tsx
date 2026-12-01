@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "./utils/auth";
+import { useAuth } from "../../utils/auth";
 import "./css/header.css";
 
 function Header() {

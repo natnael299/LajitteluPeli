@@ -51,7 +51,7 @@ input:focus {
   box-shadow: 4px 4px 0px var(--primary);
 }
 
-authBtn {
+.authBtn {
   width: 100%;
   padding: 12px;
   background-color: var(--accent);

@@ -10,3 +10,16 @@ export type AuthUserInfo = {
   email: string;
   password: string;
 };
+
+export type CategoryProp = {
+  id: number;
+  nimi: string;
+};
+
+export type MaterialsProp = {
+  id: number;
+  aihealue_id: number;
+  nimi: string;
+  astia_id: number;
+  selity: string;
+};
