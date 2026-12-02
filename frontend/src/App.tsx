@@ -19,6 +19,7 @@ function App() {
     {
       id: 0,
       nimi: "",
+      totalQ: 0,
     },
   ]);
 
@@ -33,10 +34,12 @@ function App() {
 
   useEffect(() => {
     api.get("/categories").then((res) => {
+      console.log("THE CATEGORIES", res.data);
       setCate(res.data);
     });
 
     api.get("/astiat").then((res) => {
+      console.log("THE ASTIAT", res.data);
       setAstiat(res.data);
     });
   }, []);
@@ -47,7 +50,10 @@ function App() {
       <Route path="/reg" element={<Reg />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
-        <Route path="/game/:cate_id/:length" element={<Game astiat={astiat} />} />
+        <Route
+          path="/game/:cate_id/:length"
+          element={<Game astiat={astiat} />}
+        />
         <Route path="/gameType" element={<SelectGameType cate={cate} />} />
         <Route path="/result" element={<Result />} />
         <Route path="/dashboard" element={<Dashboard />} />

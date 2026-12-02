@@ -7,7 +7,7 @@ import mysql from "mysql2/promise";
 
 //initialize the app and other variables
 const app = express();
-const PORT = 3000();
+const PORT = 3000;
 const jwtSecret = "MY_SECRET";
 
 //dependecies needed for the backend to function
@@ -27,7 +27,7 @@ const db = await mysql.createConnection({
   port: 3306,
   user: "root",
   password: "",
-  database: "kirjakko",
+  database: "kierratysmestari",
 });
 
 //cookie settings for tokens
@@ -122,6 +122,32 @@ app.get("/logout", async (req, res) => {
 
 app.get("/", isAuthenticated, (req, res) => {
   return res.status(200).json(req.user);
+});
+
+app.get("/categories", async (req, res) => {
+  console.log("This endpoint was called: Categories");
+  try {
+    const [row] = await db.query(
+      "SELECT c.*, COUNT(e.id) AS totalQ FROM aihealueet AS c JOIN esineet  AS e on e.aihealue_id=c.id GROUP BY c.id",
+    );
+
+    console.log("THE RESULT: ", row);
+    res.status(200).json(row);
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+app.get("/astiat", async (req, res) => {
+  console.log("This endpoint was called: Astiat");
+  try {
+    const [row] = await db.query("SELECT * from astiat");
+
+    console.log("THE RESULT: ", row);
+    res.status(200).json(row);
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
 });
 
 /**   try {

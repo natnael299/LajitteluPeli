@@ -28,6 +28,7 @@ function Game({ astiat }: GameProp) {
 
   //current question index
   const [currentQIndex, setCurrentQIndex] = useState(0);
+  const [selectedAnswerId, setSelectedAnswerId] = useState<number | null>(null);
 
   useEffect(() => {
     api.get(`/materials/${cate_id}/${length}`).then((res) => {
@@ -36,8 +37,11 @@ function Game({ astiat }: GameProp) {
   }, []);
 
   //check selected Answer
-  const checkAnswer = (id: number) => {
-    console.log(id);
+  const checkAnswer = () => {
+    setAnswered(true);
+    if (materials[currentQIndex].astia_id === selectedAnswerId) {
+      setCorrectlyAnswered(true);
+    }
   };
 
   return (
@@ -46,27 +50,41 @@ function Game({ astiat }: GameProp) {
         <h1>Choose the correct Answer</h1>
         <div className="material">{materials[currentQIndex].nimi}</div>
         <div className="options">
-          {astiat.map((astiat, index) => (
+          {astiat.map((astia, index) => (
             <button
+              key={index}
               className={
-                correctlyAnswered == null
+                correctlyAnswered == null || selectedAnswerId != astia.id
                   ? "unanswered"
-                  : correctlyAnswered == true
+                  : selectedAnswerId == astia.id && correctlyAnswered == true
                     ? "correctAnswer"
                     : "wrongAnswer"
               }
-              onClick={() => checkAnswer(index)}
+              onClick={() => {
+                setSelectedAnswerId(astia.id);
+                checkAnswer();
+              }}
             >
-              {astiat.nimi}
+              {astia.nimi}
             </button>
           ))}
         </div>
         {answered && <p>{materials[currentQIndex].selity}</p>}
         {answered && (
-          <button className="authBtn" type="submit" onClick={()=>{
-            
-          }}>
-            Next
+          <button
+            className="authBtn"
+            type="submit"
+            disabled={selectedAnswerId == null}
+            onClick={() => {
+              if (currentQIndex + 1 == Number(length)) {
+                setCurrentQIndex((prevV) => prevV + 1);
+              } else {
+                setCurrentQIndex((prevV) => prevV + 1);
+                setAnswered(false);
+              }
+            }}
+          >
+            {currentQIndex + 1 == Number(length) ? "To Results" : "Next"}
           </button>
         )}
       </div>

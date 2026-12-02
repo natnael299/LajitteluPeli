@@ -14,6 +14,7 @@ export type AuthUserInfo = {
 export type CategoryProp = {
   id: number;
   nimi: string;
+  totalQ?: number;
 };
 
 export type MaterialsProp = {

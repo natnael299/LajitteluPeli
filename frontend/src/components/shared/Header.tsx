@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../utils/auth";
-import "./css/header.css";
+import "../../css/header.css";
 
 function Header() {
   const { user, logout } = useAuth();
@@ -21,10 +21,7 @@ function Header() {
 
     notLoggedIn: { btn: "Login", links: [{ name: "Home", path: "/" }] },
   };
-  console.log(
-    "THE USERS ACTION BTN: ",
-    user == null ? NavSys.notLoggedIn.links : NavSys[user?.role].links,
-  );
+
   return (
     <header>
       <img src="/logo.svg" className="logoIMG" />
