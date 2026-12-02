@@ -22,5 +22,5 @@ export type MaterialsProp = {
   aihealue_id: number;
   nimi: string;
   astia_id: number;
-  selity: string;
+  selitys: string;
 };

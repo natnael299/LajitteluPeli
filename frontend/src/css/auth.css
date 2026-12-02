@@ -64,35 +64,7 @@ input:focus {
   transition: all 0.3s;
 }
 
-authBtn:hover {
+.authBtn:hover {
   box-shadow: 4px 4px 0px var(--primary);
   transform: translate(-2px, -2px);
-}
-
-.divider {
-  display: flex;
-  align-items: center;
-  margin: 25px 0;
-  color: var(--primary);
-  font-weight: bold;
-}
-
-.divider::before,
-.divider::after {
-  content: "";
-  flex: 1;
-  border-bottom: 2px solid var(--primary);
-  margin: 0 10px;
-}
-
-.footer {
-  text-align: center;
-  margin-top: 20px;
-  color: var(--primary);
-}
-
-.footer a {
-  color: var(--primary);
-  font-weight: bold;
-  text-decoration: underline;
 }

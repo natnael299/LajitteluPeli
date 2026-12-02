@@ -34,12 +34,10 @@ function App() {
 
   useEffect(() => {
     api.get("/categories").then((res) => {
-      console.log("THE CATEGORIES", res.data);
       setCate(res.data);
     });
 
     api.get("/astiat").then((res) => {
-      console.log("THE ASTIAT", res.data);
       setAstiat(res.data);
     });
   }, []);

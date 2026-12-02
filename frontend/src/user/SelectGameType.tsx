@@ -11,8 +11,9 @@ function SelectGameType({ cate }: SelectGameTypeProp) {
   const navigate = useNavigate();
   const [gameType, setGameType] = useState({
     categoryId: 0,
-    length: 0,
+    length: 5,
   });
+  const [maxLength, setMaxLength] = useState(0);
 
   useEffect(() => {
     let ignore = false;
@@ -25,7 +26,7 @@ function SelectGameType({ cate }: SelectGameTypeProp) {
       )?.totalQ;
       if (!getLength) return;
       if (!ignore) {
-        setGameType((prevV) => ({ ...prevV, length: getLength }));
+        setMaxLength(getLength);
       }
     };
 
@@ -72,13 +73,13 @@ function SelectGameType({ cate }: SelectGameTypeProp) {
               onChange={(e) =>
                 setGameType({
                   ...gameType,
-                  categoryId: Number(e.target.value),
+                  length: Number(e.target.value),
                 })
               }
               defaultValue={5}
               min={5}
               // set the total amount of questions with the selected id as max value
-              max={gameType.length}
+              max={maxLength}
             />
           </div>
 
@@ -86,7 +87,9 @@ function SelectGameType({ cate }: SelectGameTypeProp) {
             className="authBtn"
             type="submit"
             onClick={() => {
-              navigate(`game/${gameType.categoryId}/${gameType.length}`);
+              if (gameType.categoryId !== 0 && gameType.length !== 0) {
+                navigate(`/game/${gameType.categoryId}/${gameType.length}`);
+              }
             }}
           >
             Start Game

@@ -1,0 +1,51 @@
+.quizCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 2px 20px 2px;
+}
+
+.material,
+.score {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.material {
+  color: green;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 15px;
+}
+
+.options button {
+  border: 1px solid black;
+  padding: 5px;
+  border-radius: 3px;
+  background-color: black;
+  color: white;
+}
+.options .unanswered {
+  background-color: black;
+  color: white;
+}
+.options .correctAnswer {
+  background-color: green;
+  color: white;
+}
+.options .wrongAnswer {
+  background-color: red;
+  color: white;
+}
+
+.options button:hover {
+  background-color: rgba(0, 0, 0, 0.61);
+}
+
+.desc {
+  color: black;
+  font-size: 1.1rem;
+  margin: 15px 0;
+}

@@ -125,13 +125,11 @@ app.get("/", isAuthenticated, (req, res) => {
 });
 
 app.get("/categories", async (req, res) => {
-  console.log("This endpoint was called: Categories");
   try {
     const [row] = await db.query(
       "SELECT c.*, COUNT(e.id) AS totalQ FROM aihealueet AS c JOIN esineet  AS e on e.aihealue_id=c.id GROUP BY c.id",
     );
 
-    console.log("THE RESULT: ", row);
     res.status(200).json(row);
   } catch (error) {
     res.status(500).json({ message: "Server error" });
@@ -139,17 +137,29 @@ app.get("/categories", async (req, res) => {
 });
 
 app.get("/astiat", async (req, res) => {
-  console.log("This endpoint was called: Astiat");
   try {
     const [row] = await db.query("SELECT * from astiat");
 
-    console.log("THE RESULT: ", row);
     res.status(200).json(row);
   } catch (error) {
     res.status(500).json({ message: "Server error" });
   }
 });
 
+app.get("/materials/:cate_id/:length", async (req, res) => {
+  const { cate_id, length } = req.params;
+  console.log(cate_id, length);
+  try {
+    const [row] = await db.query(
+      "SELECT * from esineet WHERE aihealue_id=? ORDER BY RAND() LIMIT ?",
+      [Number(cate_id), Number(length)],
+    );
+
+    res.status(200).json(row);
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+});
 /**   try {
   } catch (error) {
     res.status(500).json({ message: "Server error" });

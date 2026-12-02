@@ -10,6 +10,7 @@ type GameProp = {
 
 function Game({ astiat }: GameProp) {
   const { cate_id, length } = useParams();
+  const [score, setScore] = useState(0);
   const [answered, setAnswered] = useState(false);
   const [correctlyAnswered, setCorrectlyAnswered] = useState<boolean | null>(
     null,
@@ -22,7 +23,7 @@ function Game({ astiat }: GameProp) {
       aihealue_id: 0,
       nimi: "",
       astia_id: 0,
-      selity: "",
+      selitys: "",
     },
   ]);
 
@@ -32,23 +33,38 @@ function Game({ astiat }: GameProp) {
 
   useEffect(() => {
     api.get(`/materials/${cate_id}/${length}`).then((res) => {
+      console.log(res.data);
       setMaterials(res.data);
     });
   }, []);
 
   //check selected Answer
-  const checkAnswer = () => {
-    setAnswered(true);
-    if (materials[currentQIndex].astia_id === selectedAnswerId) {
-      setCorrectlyAnswered(true);
-    }
-  };
+
+  useEffect(() => {
+    const checkAnswer = () => {
+      setAnswered(true);
+      if (materials[currentQIndex].astia_id === selectedAnswerId) {
+        setCorrectlyAnswered(true);
+        setScore((prevV) => prevV + 1);
+      } else {
+        setCorrectlyAnswered(false);
+      }
+    };
+    checkAnswer();
+  }, [selectedAnswerId]);
 
   return (
     <div className="gameTypeCont">
       <div className="selectionCont">
         <h1>Choose the correct Answer</h1>
-        <div className="material">{materials[currentQIndex].nimi}</div>
+        <div className="quizCardHeader">
+          <div className="material">
+            {currentQIndex + 1}. {materials[currentQIndex]?.nimi}
+          </div>
+          <div className="score">
+            Score: {score}/{length}
+          </div>
+        </div>
         <div className="options">
           {astiat.map((astia, index) => (
             <button
@@ -62,14 +78,13 @@ function Game({ astiat }: GameProp) {
               }
               onClick={() => {
                 setSelectedAnswerId(astia.id);
-                checkAnswer();
               }}
             >
               {astia.nimi}
             </button>
           ))}
         </div>
-        {answered && <p>{materials[currentQIndex].selity}</p>}
+        {answered && <p className="desc">{materials[currentQIndex].selitys}</p>}
         {answered && (
           <button
             className="authBtn"
@@ -78,8 +93,11 @@ function Game({ astiat }: GameProp) {
             onClick={() => {
               if (currentQIndex + 1 == Number(length)) {
                 setCurrentQIndex((prevV) => prevV + 1);
+                setCorrectlyAnswered(null);
+                setAnswered(false);
               } else {
                 setCurrentQIndex((prevV) => prevV + 1);
+                setCorrectlyAnswered(null);
                 setAnswered(false);
               }
             }}
