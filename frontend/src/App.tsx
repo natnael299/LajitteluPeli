@@ -48,12 +48,12 @@ function App() {
       <Route path="/reg" element={<Reg />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
+        <Route path="/gameType" element={<SelectGameType cate={cate} />} />
         <Route
           path="/game/:cate_id/:length"
           element={<Game astiat={astiat} />}
         />
-        <Route path="/gameType" element={<SelectGameType cate={cate} />} />
-        <Route path="/result" element={<Result />} />
+        <Route path="/result/:score/:length" element={<Result />} />
         <Route path="/dashboard" element={<Dashboard />} />
       </Route>
     </Routes>

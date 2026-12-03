@@ -41,7 +41,7 @@ function SelectGameType({ cate }: SelectGameTypeProp) {
 
   return (
     <div className="gameTypeCont">
-      <div className="gameTypeCont">
+      {cate.length > 0 ? (
         <div className="selectionCont">
           <h3>SELECT TYPE & LENGTH</h3>
 
@@ -54,12 +54,11 @@ function SelectGameType({ cate }: SelectGameTypeProp) {
               }
             >
               <option value={0}>--- Valitse Kategory ---</option>
-              {cate.length > 0 &&
-                cate.map((cate, i) => (
-                  <option key={i} value={cate.id}>
-                    {cate.nimi}
-                  </option>
-                ))}
+              {cate.map((cate, i) => (
+                <option key={i} value={cate.id}>
+                  {cate.nimi}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -95,7 +94,9 @@ function SelectGameType({ cate }: SelectGameTypeProp) {
             Start Game
           </button>
         </div>
-      </div>
+      ) : (
+        <p>Loading ....</p>
+      )}
     </div>
   );
 }

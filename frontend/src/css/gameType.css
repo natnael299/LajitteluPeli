@@ -8,7 +8,7 @@
 
 .selectionCont {
   width: 100%;
-  max-width: 400px;
+  max-width: 500px;
   border: 1px solid var(--primary);
   padding: 40px 30px;
   background-color: var(--secondary);

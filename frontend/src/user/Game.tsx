@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import "../css/game.css";
 import { useEffect, useState } from "react";
 import { api } from "../utils/api";
@@ -15,7 +15,7 @@ function Game({ astiat }: GameProp) {
   const [correctlyAnswered, setCorrectlyAnswered] = useState<boolean | null>(
     null,
   );
-
+  const navigate = useNavigate();
   //materials from the selected category
   const [materials, setMaterials] = useState<MaterialsProp[]>([
     {
@@ -38,9 +38,9 @@ function Game({ astiat }: GameProp) {
     });
   }, []);
 
-  //check selected Answer
-
   useEffect(() => {
+    if (!selectedAnswerId) return;
+    //check selected Answer
     const checkAnswer = () => {
       setAnswered(true);
       if (materials[currentQIndex].astia_id === selectedAnswerId) {
@@ -52,6 +52,10 @@ function Game({ astiat }: GameProp) {
     };
     checkAnswer();
   }, [selectedAnswerId]);
+
+  if (!length || !cate_id) {
+    return <Navigate to="/gameType" />;
+  }
 
   return (
     <div className="gameTypeCont">
@@ -92,9 +96,9 @@ function Game({ astiat }: GameProp) {
             disabled={selectedAnswerId == null}
             onClick={() => {
               if (currentQIndex + 1 == Number(length)) {
-                setCurrentQIndex((prevV) => prevV + 1);
                 setCorrectlyAnswered(null);
                 setAnswered(false);
+                navigate(`/result/${score}/${length}`);
               } else {
                 setCurrentQIndex((prevV) => prevV + 1);
                 setCorrectlyAnswered(null);
