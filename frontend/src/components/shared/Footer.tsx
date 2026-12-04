@@ -3,9 +3,9 @@ import "../../css/footer.css";
 function Footer() {
   return (
     <footer>
-      <p>Natnael Beyene</p>
+      <div>Natnael Beyene</div>
 
-      <p>TAI</p>
+      <div>TAI</div>
 
       <div>2027&copy;TAITAJA</div>
     </footer>

@@ -1,131 +1,240 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap");
-
-:root {
-  --color-gray-100: hsl(220, 12%, 98%);
-  --color-gray-200: hsl(220, 12%, 90%);
-  --color-gray-300: hsl(220, 12%, 85%);
-  --color-gray-400: hsl(220, 12%, 65%);
-  --color-gray-500: hsl(220, 12%, 45%);
-
-  --color-dark-100: hsl(240, 10%, 15%);
-  --color-dark-200: hsl(240, 10%, 12%);
-  --color-dark-300: hsl(240, 10%, 9%);
-  --color-dark-400: hsl(240, 10%, 6%);
-  --color-dark-500: hsl(240, 10%, 3%);
-
-  --color-blue-100: hsl(217, 80%, 65%);
-  --color-blue-200: hsl(217, 80%, 60%);
-  --color-blue-300: hsl(217, 80%, 55%);
-  --color-blue-400: hsl(217, 80%, 50%);
-  --color-blue-500: hsl(217, 80%, 45%);
-
-  --shadow-medium:
-    rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
-}
-
-a,
-button {
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-  border: none;
-  outline: none;
-  color: inherit;
-  background: unset;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5 {
-  font-family: inherit;
-  line-height: 1.25;
-  text-wrap: balance;
-  word-wrap: break-word;
-}
-
-p,
-img,
-svg,
-picture {
-  max-width: 100%;
-  height: auto;
-  vertical-align: middle;
-  object-fit: cover;
-  background-size: cover;
-  background-repeat: no-repeat;
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: -moz-crisp-edges;
-  image-rendering: crisp-edges;
-}
-
-.section {
-  padding-block: 6rem 3rem;
-}
-
-.container {
-  max-width: 75rem;
-  height: auto;
-  margin-inline: auto;
-  padding-inline: 1.5rem;
-}
-
-.center {
-  text-align: center;
-  vertical-align: middle;
-}
-
-.truncate {
-  display: -webkit-box;
-  line-clamp: 2;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.brand {
-  font-family: inherit;
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: var(--color-gray-100);
-}
-
-.overlay {
-  position: fixed;
-  display: none;
-  inset: 0;
-  z-index: -2;
+.homePage {
   width: 100%;
-  height: 100%;
-  opacity: 0.5;
-  background-color: black;
-  transition: all 0.3s ease;
+  min-height: 100vh;
+  padding: 7.5rem clamp(1.25rem, 5vw, 5rem) 7rem;
+  color: #f5f7ef;
+  background:
+    radial-gradient(ellipse at 82% 12%, rgb(91 157 74 / 22%), transparent 34%),
+    linear-gradient(135deg, #101b16 0%, #14251c 55%, #0c1511 100%);
+}
 
-  &.is-active {
-    display: block;
+.homeHero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  width: min(100%, 74rem);
+  margin: 0 auto;
+}
+
+.homeCopy {
+  max-width: 34rem;
+}
+
+.homeEyebrow {
+  margin-bottom: 1rem;
+  color: #a8d58d;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.homeCopy h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-align: left;
+}
+
+.homeIntro {
+  max-width: 32rem;
+  margin-top: 1.5rem;
+  color: #c9d2c9;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.homeCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 3.5rem;
+  margin-top: 2rem;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid #b5e59a;
+  border-radius: 0.75rem;
+  background: #b5e59a;
+  color: #102015;
+  font-size: 1rem;
+  font-weight: 800;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.homeCta span {
+  font-size: 1.25rem;
+  transition: transform 160ms ease;
+}
+
+.homeCta:hover {
+  transform: translateY(-2px);
+  background: #d0f1bd;
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 24%);
+}
+
+.homeCta:hover span {
+  transform: translateX(3px);
+}
+
+.homeCta:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.homeVisual {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(181 229 154 / 45%);
+  border-radius: 1.5rem;
+  background: #0a110d;
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 35%);
+}
+
+.homeVisual::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgb(181 229 154 / 12%), transparent 55%);
+  content: "";
+  pointer-events: none;
+}
+
+.homeImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.homeHowTo {
+  width: min(100%, 74rem);
+  margin: clamp(4rem, 8vw, 7rem) auto 0;
+}
+
+.homeSectionHeading {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.homeSectionHeading .homeEyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.homeSectionHeading h2 {
+  color: #fff;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 800;
+}
+
+.homeSteps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  list-style: none;
+}
+
+.homeStep {
+  min-height: 10rem;
+  padding: 1.25rem;
+  border: 1px solid rgb(223 237 218 / 14%);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 5%);
+}
+
+.homeStepNumber {
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: #b5e59a;
+  color: #102015;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.homeStep h3 {
+  margin-bottom: 0.4rem;
+  color: #f5f7ef;
+  font-size: 1rem;
+}
+
+.homeStep p {
+  color: #c0cbc1;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .homePage {
+    padding-top: 7rem;
+  }
+
+  .homeHero {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .homeCopy {
+    max-width: 42rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .homeCopy h1 {
+    text-align: center;
+  }
+
+  .homeIntro {
+    margin-inline: auto;
+  }
+
+  .homeSteps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.btn {
-  width: 400px;
-  background-color: blue;
-  color: white;
-  margin-top: 10px;
-  padding: 10px;
-  border-radius: 20px;
+@media (max-width: 560px) {
+  .homePage {
+    padding: 6.5rem 1rem 6.5rem;
+  }
+
+  .homeHero {
+    gap: 2rem;
+  }
+
+  .homeCopy h1 {
+    font-size: clamp(2.4rem, 12vw, 3.4rem);
+  }
+
+  .homeCta {
+    width: 100%;
+  }
+
+  .homeVisual {
+    border-radius: 1rem;
+  }
+
+  .homeSteps {
+    grid-template-columns: 1fr;
+  }
+
+  .homeStep {
+    min-height: 0;
+  }
 }
 
-.banner-image {
-  border-radius: 20px;
-}
-
-.title {
-  margin-top: 10px;
-}
-
-.text-base {
-  margin: 20px 0;
+@media (prefers-reduced-motion: reduce) {
+  .homeCta,
+  .homeCta span {
+    transition: none;
+  }
 }

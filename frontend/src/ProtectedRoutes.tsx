@@ -8,7 +8,7 @@ type ProtectedRoutesProp = {
 function ProtectedRoutes({ role }: ProtectedRoutesProp) {
   const { user } = useAuth();
   if (!user) {
-    return <Navigate to="/login" replace={true} />;
+    return <Navigate to="/" replace={true} />;
   }
 
   if (user?.role !== role) {

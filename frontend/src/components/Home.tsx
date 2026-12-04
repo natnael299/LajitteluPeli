@@ -7,53 +7,86 @@ function Home() {
   const navigate = useNavigate();
 
   const instructions = [
-    "Miten pelataan",
-    "1. Valitse aihealue",
-    "2. Valitse pelin pituus",
-    "3. Valitse jokaiselle esineelle astia",
-    "4. Tallenna tuloksesi",
+    {
+      title: "Valitse aihealue",
+      description: "Valitse harjoiteltava aihealue ja aloita lajittelu.",
+    },
+    {
+      title: "Valitse pelin pituus",
+      description: "Päätä, kuinka monta esinettä haluat lajitella.",
+    },
+    {
+      title: "Lajittele esineet",
+      description: "Valitse jokaiselle esineelle oikea jäteastia.",
+    },
+    {
+      title: "Katso tuloksesi",
+      description: "Näe pisteesi ja opi vastauksista.",
+    },
   ];
+
+  const buttonText = !user
+    ? "Kirjaudu ja pelaa"
+    : user.role === "admin"
+      ? "Avaa hallintapaneeli"
+      : "Aloita pelaaminen";
+
   return (
-    <main className="main">
-      <section className="section banner-section">
-        <div className="container banner-column">
+    <div className="homePage">
+      <section className="homeHero">
+        <div className="homeCopy">
+          <p className="homeEyebrow">KIERRÄTYSPELI OPISKELIJOILLE</p>
+          <h1>Lajittelu kuuluu kaikille.</h1>
+          <p className="homeIntro">
+            Lajittele arjen jätteet oikein ja opi kierrättämään hauskasti
+            Kierrätysmestarin kanssa.
+          </p>
+          <button
+            type="button"
+            className="homeCta"
+            onClick={() => {
+              if (!user) {
+                navigate("/login");
+              } else if (user.role === "admin") {
+                navigate("/dashboard");
+              } else {
+                navigate("/gameType");
+              }
+            }}
+          >
+            {buttonText}
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div className="homeVisual">
           <img
             src="/hero.png"
-            className="banner-image"
-            width="480"
-            height="580"
-            alt="banner image"
+            className="homeImage"
+            width="1729"
+            height="768"
+            alt="Värikkäitä kierrätysastioita ja lajiteltavia esineitä"
           />
-          <div className="banner-inner">
-            <h1 className="title">Lajittelu Pelli opiskelijiolle</h1>
-            <p className="text-base">
-              Lajittele arjen jätteet oikein ja opi kierrättämään hauskasti
-              Kierrätysmestarin avulla!
-            </p>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                if (!user) {
-                  navigate("/login");
-                } else if (user?.role == "admin") {
-                  navigate("/dashboard");
-                } else {
-                  navigate("/gameType");
-                }
-              }}
-            >
-              Aloitta Pelaamista
-            </button>
-          </div>
-          <ul>
-            {instructions.map((inst, index) => (
-              <li key={index}>{inst}</li>
-            ))}
-          </ul>
         </div>
       </section>
-    </main>
+
+      <section className="homeHowTo" aria-labelledby="how-to-heading">
+        <div className="homeSectionHeading">
+          <p className="homeEyebrow">NELJÄ HELPPOA VAIHETTA</p>
+          <h2 id="how-to-heading">Näin pelaat</h2>
+        </div>
+        <ol className="homeSteps">
+          {instructions.map((step, index) => (
+            <li className="homeStep" key={step.title}>
+              <span className="homeStepNumber">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
   );
 }
 

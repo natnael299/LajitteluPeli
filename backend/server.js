@@ -187,7 +187,7 @@ app.get("/material/:id", async (req, res) => {
   }
 });
 
-app.post("/addCate", async (req, res) => {
+app.post("/addCate", isAuthenticated, async (req, res) => {
   const body = req.body ?? {};
   const nimi = typeof body.nimi === "string" ? body.nimi.trim() : "";
   if (!nimi || nimi.length > 60) {
@@ -207,17 +207,12 @@ app.post("/addCate", async (req, res) => {
   }
 });
 
-app.post("/addMat", async (req, res) => {
+app.post("/addMat", isAuthenticated, async (req, res) => {
   const { aihealue_id, nimi, astia_id, selitys } = req.body ?? {};
-  const categoryId = Number(aihealue_id);
-  const bucketId = Number(astia_id);
-  const materialName = typeof nimi === "string" ? nimi.trim() : "";
-  const explanation = typeof selitys === "string" ? selitys.trim() : "";
-
   try {
     const [result] = await db.query(
       "INSERT INTO esineet (aihealue_id, nimi, astia_id, selitys) VALUES (?, ?, ?, ?)",
-      [categoryId, materialName, bucketId, explanation],
+      [Number(aihealue_id), nimi.trim(), Number(astia_id), selitys.trim()],
     );
     return res
       .status(201)
@@ -227,18 +222,14 @@ app.post("/addMat", async (req, res) => {
   }
 });
 
-app.put("/editMat/:id", async (req, res) => {
+app.put("/editMat/:id", isAuthenticated, async (req, res) => {
   const id = Number(req.params.id);
   const { aihealue_id, nimi, astia_id, selitys } = req.body ?? {};
-  const categoryId = Number(aihealue_id);
-  const bucketId = Number(astia_id);
-  const materialName = typeof nimi === "string" ? nimi.trim() : "";
-  const explanation = typeof selitys === "string" ? selitys.trim() : "";
 
   try {
     await db.query(
       "UPDATE esineet SET aihealue_id = ?, nimi = ?, astia_id = ?, selitys = ? WHERE id = ?",
-      [categoryId, materialName, bucketId, explanation, id],
+      [Number(aihealue_id), nimi.trim(), Number(astia_id), selitys.trim(), id],
     );
 
     return res.status(200).json("Material updated");
@@ -247,9 +238,8 @@ app.put("/editMat/:id", async (req, res) => {
   }
 });
 
-app.delete("/deleteMaterial/:id", async (req, res) => {
+app.delete("/deleteMaterial/:id", isAuthenticated, async (req, res) => {
   const id = Number(req.params.id);
-
   try {
     await db.query("DELETE FROM esineet WHERE id = ?", [id]);
     return res.status(200).json("Material deleted");
@@ -257,11 +247,6 @@ app.delete("/deleteMaterial/:id", async (req, res) => {
     return res.status(500).json({ message: "Failed to delete material" });
   }
 });
-
-/**   try {
-  } catch (error) {
-    res.status(500).json({ message: "Server error" });
-  } */
 
 //Listining to the port
 app.listen(PORT, () => {
