@@ -33,7 +33,6 @@ function Game({ astiat }: GameProp) {
 
   useEffect(() => {
     api.get(`/materials/${cate_id}/${length}`).then((res) => {
-      console.log(res.data);
       setMaterials(res.data);
     });
   }, []);

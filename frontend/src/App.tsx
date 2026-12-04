@@ -54,7 +54,10 @@ function App() {
           element={<Game astiat={astiat} />}
         />
         <Route path="/result/:score/:length" element={<Result />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route
+          path="/dashboard"
+          element={<Dashboard cate={cate} astiat={astiat} />}
+        />
       </Route>
     </Routes>
   );

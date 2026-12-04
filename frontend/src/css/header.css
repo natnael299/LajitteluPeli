@@ -12,6 +12,7 @@ header {
   padding: 20px;
   transition: all 0.35s ease;
   border-bottom: 1px solid white;
+  background-color: black;
 }
 
 .logoIMG {
@@ -44,9 +45,4 @@ header {
 
 .menu-link :hover {
   text-decoration: underline;
-}
-
-.bodyMain {
-  padding-bottom: 80px;
-  background-color: black;
 }

@@ -1,4 +1,5 @@
 import { Outlet } from "react-router-dom";
+import "../css/layout.css";
 import Header from "./shared/Header";
 import Footer from "./shared/Footer";
 

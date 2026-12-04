@@ -148,7 +148,6 @@ app.get("/astiat", async (req, res) => {
 
 app.get("/materials/:cate_id/:length", async (req, res) => {
   const { cate_id, length } = req.params;
-  console.log(cate_id, length);
   try {
     const [row] = await db.query(
       "SELECT * from esineet WHERE aihealue_id=? ORDER BY RAND() LIMIT ?",
@@ -160,6 +159,105 @@ app.get("/materials/:cate_id/:length", async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 });
+
+app.get("/materialsAdmin/:cate_id/:offset/:limit", async (req, res) => {
+  const { cate_id, offset, limit } = req.params;
+  try {
+    const [row] = await db.query(
+      "SELECT * from esineet WHERE aihealue_id=? LIMIT ? OFFSET ?",
+      [Number(cate_id), Number(limit), Number(offset)],
+    );
+
+    res.status(200).json(row);
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+app.get("/material/:id", async (req, res) => {
+  const { id } = req.params;
+  try {
+    const [row] = await db.query("SELECT * from esineet WHERE id=?", [
+      Number(id),
+    ]);
+
+    res.status(200).json(row[0]);
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+app.post("/addCate", async (req, res) => {
+  const body = req.body ?? {};
+  const nimi = typeof body.nimi === "string" ? body.nimi.trim() : "";
+  if (!nimi || nimi.length > 60) {
+    return res.status(400).json({ message: "A category name is required" });
+  }
+
+  try {
+    const [result] = await db.query(
+      "INSERT INTO aihealueet (nimi) VALUES (?)",
+      [nimi],
+    );
+    return res
+      .status(201)
+      .json({ message: "Category added", id: result.insertId });
+  } catch (error) {
+    return res.status(500).json({ message: "Failed to add category" });
+  }
+});
+
+app.post("/addMat", async (req, res) => {
+  const { aihealue_id, nimi, astia_id, selitys } = req.body ?? {};
+  const categoryId = Number(aihealue_id);
+  const bucketId = Number(astia_id);
+  const materialName = typeof nimi === "string" ? nimi.trim() : "";
+  const explanation = typeof selitys === "string" ? selitys.trim() : "";
+
+  try {
+    const [result] = await db.query(
+      "INSERT INTO esineet (aihealue_id, nimi, astia_id, selitys) VALUES (?, ?, ?, ?)",
+      [categoryId, materialName, bucketId, explanation],
+    );
+    return res
+      .status(201)
+      .json({ message: "Material added", id: result.insertId });
+  } catch (error) {
+    return res.status(500).json({ message: "Failed to add material" });
+  }
+});
+
+app.put("/editMat/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  const { aihealue_id, nimi, astia_id, selitys } = req.body ?? {};
+  const categoryId = Number(aihealue_id);
+  const bucketId = Number(astia_id);
+  const materialName = typeof nimi === "string" ? nimi.trim() : "";
+  const explanation = typeof selitys === "string" ? selitys.trim() : "";
+
+  try {
+    await db.query(
+      "UPDATE esineet SET aihealue_id = ?, nimi = ?, astia_id = ?, selitys = ? WHERE id = ?",
+      [categoryId, materialName, bucketId, explanation, id],
+    );
+
+    return res.status(200).json("Material updated");
+  } catch (error) {
+    return res.status(500).json({ message: "Failed to update material" });
+  }
+});
+
+app.delete("/deleteMaterial/:id", async (req, res) => {
+  const id = Number(req.params.id);
+
+  try {
+    await db.query("DELETE FROM esineet WHERE id = ?", [id]);
+    return res.status(200).json("Material deleted");
+  } catch (error) {
+    return res.status(500).json({ message: "Failed to delete material" });
+  }
+});
+
 /**   try {
   } catch (error) {
     res.status(500).json({ message: "Server error" });
